@@ -57,11 +57,11 @@ shows a loading state instead of the previous picture.
 ## Inbox: Messages and Groups
 
 People you talk to under **Messages**, big groups under **Groups** (switch in the glasses' own menu). Lists flip a
-page per swipe; a thread glides a line at a time, with day separators and your lines on the right.
+page per swipe; a thread scrolls a page per swipe with no message cursor, with day separators and your lines on the right.
 
 <table><tr>
 <td><img src="docs/media/readme/groups.gif" alt="Messages inbox, glasses menu, Groups list"></td>
-<td><img src="docs/media/readme/thread.gif" alt="A thread gliding line by line"></td>
+<td><img src="docs/media/readme/thread.gif" alt="A thread scrolling a page per swipe"></td>
 </tr></table>
 
 ## Every network
@@ -129,7 +129,7 @@ the phone. Details and the wire protocol: [relay/README.md](relay/README.md).
   box, the content, and a blank input strip so the firmware's swipe bounce never moves visible text.
 - **Glyph coverage.** The firmware font lacks many emoji and symbols. Text is measured and filtered against the real
   font table; a missing emoji turns into its word ("(done)") instead of an empty box.
-- **Glide scrolling.** Lists page; threads scroll a line at a time by upgrading text in place, so reading never
+- **Glide scrolling.** Lists and threads move a page per swipe, upgrading text in place, so reading never
   flickers through a page rebuild.
 - **Photos** are fitted, contrast-boosted for the green panel and cut into 288×144 tiles; the relay accepts up to 25 MB and the lens
   does the resizing.
