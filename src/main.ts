@@ -35,6 +35,7 @@ async function main(): Promise<void> {
     const app = new LensApp(bridge, {
       source: src,
       sourceKind: 'beeper',
+      chosen: ['marco', 'priya'], // the staged "chosen chats" (DemoSource marks the same two)
       voice: say ? scriptedVoice(say.split('|')) : undefined,
       ai: params.has('ai') ? stagedAi() : undefined,
       photoTiles: async (blob, size) => (await import('./lens/tiles')).tiles(blob, size),

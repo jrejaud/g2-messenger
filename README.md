@@ -1,79 +1,74 @@
 <p align="center"><img src="docs/media/readme/hero.png" alt="Messenger for Even Realities G2" width="100%"></p>
 
-<p align="center"><b>Your chats on the Even Realities G2 lens.</b><br>
-Read, react and reply by voice, without taking out your phone. Telegram direct, plus every network Beeper bridges.</p>
+**Messenger is a chat app for the Even Realities G2 glasses.** Your messages show up on the lens, and you read them, reply by voice and react without taking out your phone.
 
-<p align="center">
-<a href="#standby-a-banner-only-when-it-matters">Standby</a> ·
-<a href="#reply-by-voice">Voice reply</a> ·
-<a href="#react-out-loud">Spoken reactions</a> ·
-<a href="#ai-quick-reply">AI quick reply</a> ·
-<a href="#gallery">Gallery</a> ·
-<a href="#inbox-messages-and-groups">Inbox</a> ·
-<a href="#every-network">Networks</a> ·
-<a href="#setup">Setup</a>
-</p>
+It works with pretty much every chat app you use:
 
-> Every clip below was recorded in the Even Hub simulator with staged chats (made-up people, drawn photos). Lens
-> captures are 2× size, lit pixels on black, exactly what the glasses draw.
+<p align="center"><img src="docs/media/readme/networks.png" alt="Through Beeper: WhatsApp, Signal, iMessage, Instagram, Messenger, LINE, SMS, LinkedIn, X, Discord, Google Chat, Bluesky. Or Telegram straight from your phone." width="760"></p>
 
-## Standby: a banner only when it matters
+Most of them come through [Beeper](https://www.beeper.com), which bridges all your chat apps into one place. If you only use Telegram, you don't need Beeper at all: Messenger talks to Telegram straight from your phone.
 
-The lens stays dark. When a message you can act on arrives, a banner slides in with a 30 s countdown bar. Double tap
-opens the reaction picker; one tap sends ♥ and the banner says so.
+> Every clip below was recorded in the Even Hub simulator with made-up people and drawn photos. Lens captures are 2× size, exactly what the glasses show.
+
+## Chatting
+
+Open a chat from your inbox, swipe to scroll back through it, then hold the temple (or the R1 ring) and say your reply. You see the words as you speak. Let go, check it, tap **Send**. Nothing goes out without that tap.
+
+<p align="center"><img src="docs/media/readme/chat.gif" alt="Open Marco's chat, scroll back, hold to dictate a reply, send" width="720"></p>
+
+## DMs and group chats
+
+People you talk to are under **Messages**, big groups are under **Groups**. Switch between them from the glasses menu (tap, then hold). Groups where you know everyone, like family, can live with your DMs instead.
+
+<table><tr>
+<td><img src="docs/media/readme/groups.gif" alt="Messages inbox, glasses menu, Groups list"></td>
+<td><img src="docs/media/readme/thread.gif" alt="A chat scrolling a page per swipe"></td>
+</tr></table>
+
+## Only the chats you care about
+
+You pick what reaches the glasses. On the phone, each network can show DMs and groups, DMs only, or nothing (Discord servers get noisy, so hide them). Turn on **Chosen chats only** and the inbox and the pop-ups shrink to the people you picked.
+
+<p align="center"><img src="docs/media/readme/chosen.gif" alt="Glasses menu, Chosen chats only, the inbox shrinks to two chats, back to All chats" width="720"></p>
+
+<table><tr>
+<td><img src="docs/media/phone/P7-networks.png" alt="Per network: DMs and groups, DMs only, or nothing" width="300"></td>
+<td><img src="docs/media/phone/P6-picker.png" alt="Pick the chats that can pop up" width="300"></td>
+</tr></table>
+
+## Standby: a pop-up only when it matters
+
+Put the glasses in Standby and the lens stays dark. When a message from someone you care about comes in, a banner slides in with a 30 s timer. Double tap to react, one more tap sends ♥.
 
 <p align="center"><img src="docs/media/readme/banner-react.gif" alt="Standby banner, double tap, reaction picker, heart sent" width="720"></p>
 
-## Reply by voice
+Or hold and just answer it from the banner:
 
-Hold the temple (or the R1 ring) and talk. Your words appear live while you speak; release, check the line, tap
-**Send**. Nothing leaves without that tap.
-
-<p align="center"><img src="docs/media/readme/voice-reply.gif" alt="Hold to dictate a reply, confirm, sent" width="720"></p>
+<p align="center"><img src="docs/media/readme/voice-reply.gif" alt="Hold to dictate a reply from the banner, confirm, sent" width="720"></p>
 
 ## React out loud
 
-In the picker, hold and say "thumbs up", "heart it" or "haha". Messenger shows what it heard and the emoji it picked,
-and waits for your tap.
+In the reaction picker, hold and say "thumbs up", "heart it" or "haha". Messenger shows what it heard and the emoji it picked, then waits for your tap.
 
 <p align="center"><img src="docs/media/readme/spoken-reaction.gif" alt="Say thumbs up, confirm the emoji, sent" width="720"></p>
 
 ## AI quick reply
 
-Three short replies drafted by Claude from the conversation, in your tone. Swipe to one, tap, confirm, sent.
+Claude reads the chat and writes three short replies in your tone. Swipe to one, tap, confirm, done.
 
 <p align="center"><img src="docs/media/readme/quick-reply.gif" alt="Quick reply: three drafts, pick one, sent" width="720"></p>
 
-Busy groups open on a one-paragraph AI catch-up, Telegram channels get one AI line each, and any message can be
-translated in place.
+Busy groups open on a one-paragraph catch-up, Telegram channels get a one-line summary each, and you can translate any message in place.
 
-## Gallery
+## Photos
 
-Every photo in the chat, with who sent it, when, and the caption. Swipe for older ones; a photo still on its way
-shows a loading state instead of the previous picture.
+Every photo in the chat, with who sent it, when, and the caption. Swipe for older ones.
 
 <p align="center"><img src="docs/media/readme/gallery.gif" alt="Gallery: loading, photo with sender and caption, swipe to an older photo" width="720"></p>
 
-## Inbox: Messages and Groups
+## Setting it up on the phone
 
-People you talk to under **Messages**, big groups under **Groups** (switch in the glasses' own menu). Lists flip a
-page per swipe; a thread scrolls a page per swipe with no message cursor, with day separators and your lines on the right.
-
-<table><tr>
-<td><img src="docs/media/readme/groups.gif" alt="Messages inbox, glasses menu, Groups list"></td>
-<td><img src="docs/media/readme/thread.gif" alt="A thread scrolling a page per swipe"></td>
-</tr></table>
-
-## Every network
-
-Pick the source on the phone:
-
-- **Telegram, direct.** The app speaks MTProto to Telegram itself from the phone (gramjs over WebSockets). No server.
-- **Every Beeper network**: WhatsApp, Signal, iMessage, Instagram, Messenger, LINE, SMS, LinkedIn, X, Discord, Google
-  Chat, Bluesky, and Telegram too. A small relay runs next to Beeper Desktop and the phone connects to it.
-
-Each network can show DMs and groups, DMs only, or be hidden (Discord servers are noisy: hide them). "Chosen chats
-only" limits the inbox and the banners to chats you picked.
+Pick where your chats are, sign in (Telegram) or connect to Beeper, and add your own API keys for voice and AI, or skip them. Keys stay on your phone.
 
 <table><tr>
 <td><img src="docs/media/phone/P1-pick.png" alt="Pick a source" width="200"></td>
@@ -145,7 +140,7 @@ the phone. Details and the wire protocol: [relay/README.md](relay/README.md).
 | Path | What |
 |---|---|
 | `src/core/` | the pure state machine, page layout, lens-safe text |
-| `src/lens/` | the drawer (diffs pages into SDK calls, glides the thread), input, the controller |
+| `src/lens/` | the drawer (diffs pages into SDK calls, scrolls the thread), input, the controller |
 | `src/sources/` | Telegram (gramjs in the WebView), Beeper (relay client), a staged demo source |
 | `src/voice/`, `src/ai/` | Soniox speech and Claude, called from the phone with your keys |
 | `src/phone/` | the phone setup page |
