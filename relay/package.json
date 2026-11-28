@@ -1,0 +1,20 @@
+{
+  "name": "messenger-relay",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Relay between the Messenger lens (phone WebView) and Beeper Desktop's local API",
+  "engines": { "node": ">=22.6" },
+  "scripts": {
+    "start": "node --experimental-strip-types src/server.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/ws": "^8.5.13",
+    "typescript": "^7.0.2"
+  }
+}

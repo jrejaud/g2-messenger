@@ -1,0 +1,38 @@
+{
+  "name": "messenger",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "description": "Messenger for Even Realities G2: Telegram (direct) and every Beeper network on the lens, voice replies, standby banners",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "dev:gallery": "VITE_UI_GALLERY=1 vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "pack": "npm run build && node scripts/pack.mjs",
+    "test": "scripts/node22.sh vitest run",
+    "check:fast": "scripts/node22.sh sh -c 'tsc --noEmit && vitest run'",
+    "check:full": "scripts/node22.sh sh -c 'tsc --noEmit && vitest run --coverage'"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.13.0",
+    "@evenrealities/even_hub_sdk": "^0.0.14",
+    "@evenrealities/pretext": "^0.1.4",
+    "buffer": "^6.0.3",
+    "telegram": "^2.26.22"
+  },
+  "devDependencies": {
+    "@evenrealities/evenhub-cli": "^0.2.0",
+    "@evenrealities/evenhub-simulator": "^0.9.5",
+    "@types/ws": "^8.18.2",
+    "@vitest/coverage-v8": "^5.1.1",
+    "happy-dom": "^21.0.4",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.1",
+    "ws": "^8.23.0"
+  }
+}

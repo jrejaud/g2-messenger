@@ -1,0 +1,10 @@
+node_modules
+dist
+coverage
+*.ehpk
+.env.local
+test-results
+*.frames/
+.tmp-dev/
+.context/
+.tmp-pack/

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Messenger architecture</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0;padding:0}body{background:#0a0d0b;display:flex;justify-content:center;padding:1rem}
+svg{width:100%;min-width:1000px;display:block}</style></head>
+<body><svg viewBox="0 0 1000 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d">
+<title id="t">Messenger architecture</title>
+<desc id="d">The G2 glasses talk to the Messenger WebView on the phone. It reaches Telegram directly over MTProto, every Beeper network through a small relay next to Beeper Desktop, Soniox for speech and Claude for AI, all with the user's own keys.</desc>
+<defs>
+<marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#8a998e"/></marker>
+<marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#3cff6a"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#0a0d0b"/>
+<rect x="580" y="140" width="404" height="84" rx="8" fill="rgba(232,239,233,0.02)" stroke="rgba(232,239,233,0.22)" stroke-width="0.8" stroke-dasharray="4 3"/>
+<rect x="592" y="134" width="83.60000000000001" height="12" rx="2" fill="#0a0d0b"/>
+<text x="633.8" y="143" fill="#9fb0a3" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.14em">YOUR COMPUTER</text>
+<path d="M 220,222 H 298" fill="none" stroke="#8a998e" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="228" y="202" width="62" height="12" rx="2" fill="#0a0d0b"/>
+<text x="259" y="211" fill="#9fb0a3" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">TAPS · MIC</text>
+<path d="M 300,262 H 222" fill="none" stroke="#3cff6a" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+<rect x="242.5" y="242" width="37" height="12" rx="2" fill="#0a0d0b"/>
+<text x="261" y="251" fill="#9fb0a3" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">PAGES</text>
+<path d="M 500,80 H 598" fill="none" stroke="#8a998e" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="525.5" y="60" width="47" height="12" rx="2" fill="#0a0d0b"/>
+<text x="549" y="69" fill="#9fb0a3" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">MTPROTO</text>
+<path d="M 500,182 H 598" fill="none" stroke="#8a998e" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="520.5" y="162" width="57" height="12" rx="2" fill="#0a0d0b"/>
+<text x="549" y="171" fill="#9fb0a3" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">WSS+TOKEN</text>
+<path d="M 780,182 H 818" fill="none" stroke="#8a998e" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="785.5" y="162" width="27" height="12" rx="2" fill="#0a0d0b"/>
+<text x="799" y="171" fill="#9fb0a3" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">API</text>
+<path d="M 500,292 H 598" fill="none" stroke="#8a998e" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="530.5" y="272" width="37" height="12" rx="2" fill="#0a0d0b"/>
+<text x="549" y="281" fill="#9fb0a3" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">AUDIO</text>
+<path d="M 500,392 H 598" fill="none" stroke="#8a998e" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="530.5" y="372" width="37" height="12" rx="2" fill="#0a0d0b"/>
+<text x="549" y="381" fill="#9fb0a3" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">HTTPS</text>
+<g><rect x="40" y="202" width="180" height="80" rx="6" fill="#0a0d0b"/>
+<rect x="40" y="202" width="180" height="80" rx="6" fill="rgba(232,239,233,0.04)" stroke="#8a998e" stroke-width="1"/>
+<rect x="48" y="208" width="30" height="12" rx="2" fill="transparent" stroke="rgba(138,153,142,0.5)" stroke-width="0.8"/>
+<text x="63" y="217" fill="#8a998e" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">LENS</text>
+<text x="130" y="246" fill="#e8efe9" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Even Realities G2</text>
+<text x="130" y="261" fill="#8a998e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">576×288 · R1 ring</text>
+
+</g>
+<g><rect x="300" y="40" width="200" height="400" rx="6" fill="#0a0d0b"/>
+<rect x="300" y="40" width="200" height="400" rx="6" fill="rgba(60,255,106,0.08)" stroke="#3cff6a" stroke-width="1"/>
+<rect x="308" y="46" width="35" height="12" rx="2" fill="transparent" stroke="rgba(60,255,106,0.5)" stroke-width="0.8"/>
+<text x="325.5" y="55" fill="#3cff6a" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">PHONE</text>
+<text x="400" y="244" fill="#e8efe9" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Messenger</text>
+<text x="400" y="259" fill="#8a998e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">Even app WebView</text>
+<text x="400" y="272" fill="#8a998e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">lens + setup page</text>
+</g>
+<g><rect x="600" y="50" width="180" height="60" rx="6" fill="#0a0d0b"/>
+<rect x="600" y="50" width="180" height="60" rx="6" fill="rgba(232,239,233,0.04)" stroke="#8a998e" stroke-width="1"/>
+<rect x="608" y="56" width="40" height="12" rx="2" fill="transparent" stroke="rgba(138,153,142,0.5)" stroke-width="0.8"/>
+<text x="628" y="65" fill="#8a998e" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">DIRECT</text>
+<text x="690" y="84" fill="#e8efe9" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Telegram</text>
+<text x="690" y="99" fill="#8a998e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">gramjs, no server</text>
+
+</g>
+<g><rect x="600" y="152" width="180" height="60" rx="6" fill="#0a0d0b"/>
+<rect x="600" y="152" width="180" height="60" rx="6" fill="rgba(232,239,233,0.04)" stroke="#8a998e" stroke-width="1"/>
+<rect x="608" y="158" width="35" height="12" rx="2" fill="transparent" stroke="rgba(138,153,142,0.5)" stroke-width="0.8"/>
+<text x="625.5" y="167" fill="#8a998e" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">RELAY</text>
+<text x="690" y="186" fill="#e8efe9" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">relay/</text>
+<text x="690" y="201" fill="#8a998e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">Node, next to Beeper</text>
+
+</g>
+<g><rect x="820" y="152" width="150" height="60" rx="6" fill="#0a0d0b"/>
+<rect x="820" y="152" width="150" height="60" rx="6" fill="rgba(232,239,233,0.04)" stroke="#8a998e" stroke-width="1"/>
+<rect x="828" y="158" width="40" height="12" rx="2" fill="transparent" stroke="rgba(138,153,142,0.5)" stroke-width="0.8"/>
+<text x="848" y="167" fill="#8a998e" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">BEEPER</text>
+<text x="895" y="186" fill="#e8efe9" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Beeper Desktop</text>
+<text x="895" y="201" fill="#8a998e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">WhatsApp, Signal, …</text>
+
+</g>
+<g><rect x="600" y="262" width="180" height="60" rx="6" fill="#0a0d0b"/>
+<rect x="600" y="262" width="180" height="60" rx="6" fill="rgba(232,239,233,0.04)" stroke="#8a998e" stroke-width="1"/>
+<rect x="608" y="268" width="35" height="12" rx="2" fill="transparent" stroke="rgba(138,153,142,0.5)" stroke-width="0.8"/>
+<text x="625.5" y="277" fill="#8a998e" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">VOICE</text>
+<text x="690" y="296" fill="#e8efe9" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Soniox</text>
+<text x="690" y="311" fill="#8a998e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">live speech-to-text</text>
+
+</g>
+<g><rect x="600" y="362" width="180" height="60" rx="6" fill="#0a0d0b"/>
+<rect x="600" y="362" width="180" height="60" rx="6" fill="rgba(232,239,233,0.04)" stroke="#8a998e" stroke-width="1"/>
+<rect x="608" y="368" width="20" height="12" rx="2" fill="transparent" stroke="rgba(138,153,142,0.5)" stroke-width="0.8"/>
+<text x="618" y="377" fill="#8a998e" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">AI</text>
+<text x="690" y="396" fill="#e8efe9" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Claude</text>
+<text x="690" y="411" fill="#8a998e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">drafts · catch-up</text>
+
+</g>
+<text x="40" y="455" fill="#8a998e" font-size="8.5" font-family="'Geist', sans-serif">Keys stay on the phone · Beeper also bridges iMessage, Instagram, Messenger, LINE, SMS, LinkedIn, X, Discord</text>
+</svg></body></html>

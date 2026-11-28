@@ -1,0 +1,26 @@
+{
+  "package_id": "space.alastor.g2messenger",
+  "edition": "202601",
+  "name": "Messenger",
+  "version": "0.4.1",
+  "min_app_version": "2.2.9",
+  "min_sdk_version": "0.0.14",
+  "entrypoint": "index.html",
+  "permissions": [
+    {
+      "name": "network",
+      "desc": "Telegram, speech-to-text, AI replies and your Beeper relay",
+      "whitelist": [
+        "wss://pluto.web.telegram.org", "wss://venus.web.telegram.org", "wss://aurora.web.telegram.org",
+        "wss://vesta.web.telegram.org", "wss://flora.web.telegram.org",
+        "wss://pluto-1.web.telegram.org", "wss://venus-1.web.telegram.org", "wss://aurora-1.web.telegram.org",
+        "wss://vesta-1.web.telegram.org", "wss://flora-1.web.telegram.org",
+        "wss://stt-rt.soniox.com",
+        "https://api.anthropic.com",
+        "wss://relay.example.com"
+      ]
+    },
+    { "name": "g2-microphone", "desc": "Speak replies to your messages" }
+  ],
+  "supported_languages": ["en"]
+}
