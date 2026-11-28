@@ -129,10 +129,9 @@ the phone. Details and the wire protocol: [relay/README.md](relay/README.md).
   box, the content, and a blank input strip so the firmware's swipe bounce never moves visible text.
 - **Glyph coverage.** The firmware font lacks many emoji and symbols. Text is measured and filtered against the real
   font table; a missing emoji turns into its word ("(done)") instead of an empty box.
-- **Glide scrolling.** Lists and threads move a page per swipe, upgrading text in place, so reading never
+- **Page scrolling.** Lists and threads move a page per swipe, upgrading text in place, so reading never
   flickers through a page rebuild.
-- **Photos** are fitted, contrast-boosted for the green panel and cut into 288×144 tiles; the relay accepts up to 25 MB and the lens
-  does the resizing.
+- **Photos** are fitted, contrast-boosted for the green panel and cut into 288×144 tiles; the relay accepts up to 25 MB and the lens does the resizing.
 - **The glasses' own menu** (tap, then hold) carries Standby, Messages/Groups, Chosen chats only, Channels, Mark all
   read and Switch chat app; the app only declares the items.
 - **Tested.** A pure state machine (`src/core/state.ts`) with 127 unit tests, and a glasses UI gate that walks every
