@@ -157,6 +157,12 @@ the phone. Details and the wire protocol: [relay/README.md](relay/README.md).
 Built for the Even Realities **Heads Up** hackathon, 23–29 November 2026. Uses the Even Hub SDK, gramjs, Soniox and
 Claude (Anthropic). Not affiliated with Even Realities, Telegram or Beeper.
 
+**What existed before Nov 23.** All the app code was written during the hackathon week (first commit 24 Nov). It
+was built on open-source libraries and public APIs (Even Hub SDK and simulator, gramjs, `ws`, Vite, Vitest) and two
+small helpers from my own Even Hub toolkit, written earlier in November and copied in unchanged:
+`src/lens/os-menu.ts` (declares the glasses' own menu) and `src/dev/lens-gate-client.ts` (lets the simulator UI gate
+drive the app).
+
 ## License
 
 MIT
