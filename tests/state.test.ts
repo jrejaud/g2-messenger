@@ -117,7 +117,7 @@ describe('voice', () => {
 });
 
 describe('standby', () => {
-  it('a chosen chat pops a banner; double tap opens the reaction picker; it fades after 30 s', () => {
+  it('a chosen chat pops a banner; tap then React opens the reaction picker; it fades after 30 s', () => {
     const w = new DemoWorld();
     let s = w.steps(w.base(), [{ t: 'menu', id: MENU.standby }]);
     const marco = w.chats().find((c) => c.id === 'marco')!;
@@ -126,8 +126,8 @@ describe('standby', () => {
     [s, fx] = reduce(s, { t: 'incoming', chat: marco, message: m });
     expect(s.screen).toBe('banner');
     expect(fx).toContainEqual({ t: 'later', ms: 30_000, action: { t: 'bannerTimeout', seq: s.banner!.seq } });
-    // Double tap opens the reaction picker (Jordan, 2026-11-25); picking sends it and flashes a confirmation.
-    const [picker, fx1] = reduce(s, g('double'));
+    // Tap, then React, opens the picker (Jordan, 2026-11-29); picking sends it and flashes a confirmation.
+    const [picker, fx1] = reduce(reduce(s, g('tap'))[0], g('tap'));
     expect(picker.screen).toBe('react');
     expect(fx1).toEqual([]);
     const [after, fx2] = reduce(picker, g('tap'));
@@ -157,6 +157,61 @@ describe('standby', () => {
   });
 });
 
+describe('banner gestures (Jordan, 2026-11-29: tap = React or Reply, hold = voice reply, double = dismiss)', () => {
+  const bannerUp = () => {
+    const w = new DemoWorld();
+    let s = w.steps(w.base(), [{ t: 'menu', id: MENU.standby }]);
+    const marco = w.chats().find((c) => c.id === 'marco')!;
+    s = reduce(s, { t: 'incoming', chat: marco, message: { id: 'n1', chatId: 'marco', sender: 'Marco', mine: false, at: s.now, text: 'yo', kind: 'text' } })[0];
+    return s;
+  };
+  it('a single tap opens a React / Reply screen for that message', () => {
+    const [s, fx] = reduce(bannerUp(), g('tap'));
+    expect(s.screen).toBe('bannerMenu');
+    expect(s.bannerMenu).toMatchObject({ cursor: 0, items: ['react', 'reply', 'open'] });
+    expect(s.bannerMenu?.message.id).toBe('n1');
+    expect(fx).toEqual([]);
+  });
+  it('React opens the picker for the banner message; Reply starts a voice reply', () => {
+    const [m] = reduce(bannerUp(), g('tap'));
+    const [r] = reduce(m, g('tap'));
+    expect(r.screen).toBe('react');
+    expect(r.react).toMatchObject({ messageId: 'n1', chatId: 'marco', back: 'standby' });
+    const [l, fx] = reduce(reduce(m, g('down'))[0], g('tap'));
+    expect(l.screen).toBe('listening');
+    expect(l.dictation).toMatchObject({ mode: 'reply', chatId: 'marco', back: 'standby' });
+    expect(fx.map((f) => f.t)).toContain('micStart');
+    const [o] = reduce(reduce(reduce(m, g('down'))[0], g('down'))[0], g('tap'));
+    expect(o.screen).toBe('thread');
+    expect(o.thread?.chatId).toBe('marco');
+  });
+  it('without voice, Reply is not offered', () => {
+    const [m] = reduce({ ...bannerUp(), hasVoice: false }, g('tap'));
+    expect(m.bannerMenu?.items).toEqual(['react', 'open']);
+  });
+  it('double tap on the React / Reply screen closes it back to Standby', () => {
+    const [m] = reduce(bannerUp(), g('tap'));
+    expect(m.screen).toBe('bannerMenu');
+    const [s, fx] = reduce(m, g('double'));
+    expect(s.screen).toBe('standby');
+    expect(s.bannerMenu).toBeUndefined();
+    expect(fx).toEqual([]);
+  });
+  it('tap and hold on the banner records a voice reply straight away', () => {
+    const [s, fx] = reduce(bannerUp(), g('hold'));
+    expect(s.screen).toBe('listening');
+    expect(s.dictation).toMatchObject({ mode: 'reply', chatId: 'marco', back: 'standby' });
+    expect(fx.map((f) => f.t)).toContain('micStart');
+  });
+  it('double tap dismisses the banner, nothing sent', () => {
+    const [s, fx] = reduce(bannerUp(), g('double'));
+    expect(s.screen).toBe('standby');
+    expect(s.banner).toBeUndefined();
+    expect(s.react).toBeUndefined();
+    expect(fx).toEqual([]);
+  });
+});
+
 describe('spoken reactions (Jordan, 2026-11-25)', () => {
   it('maps words and emoji without the AI', async () => {
     const { emojiFromSpeech } = await import('../src/core/state');
@@ -171,7 +226,7 @@ describe('spoken reactions (Jordan, 2026-11-25)', () => {
     let s = w.steps(w.base(), [{ t: 'menu', id: MENU.standby }]);
     const marco = w.chats().find((c) => c.id === 'marco')!;
     s = reduce(s, { t: 'incoming', chat: marco, message: { id: 'n1', chatId: 'marco', sender: 'Marco', mine: false, at: s.now, text: 'yo', kind: 'text' } })[0];
-    return reduce(s, g('double'))[0];
+    return reduce(reduce(s, g('tap'))[0], g('tap'))[0];
   };
   const heardIn = (l: State, text: string) => reduce({ ...l, dictation: { ...l.dictation!, phase: 'finishing' } }, { t: 'heard', reqId: l.dictation!.reqId, text });
   it('hold in the picker listens; a spoken word is shown for confirmation, nothing sent yet (Jordan, 2026-11-26)', () => {

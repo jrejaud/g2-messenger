@@ -5,7 +5,7 @@
 // footers, no drawn dividers, lists PAGE and reading text GLIDES.
 import {
   BANNER_MS, PAGE, REACTIONS, actionItems, channelChats, chatById, galleryPhotos, inboxChats, menuItems, selectedMessage,
-  type ActionId, type State,
+  type ActionId, type BannerItem, type State,
 } from './state';
 import { age, clock, dayLabel } from './time';
 import { center, clampBytes, fit, lensText, padLeftTo, width, wrap } from './text';
@@ -17,6 +17,9 @@ export { THREAD_ROWS, messagePreview, threadLines };
 export const W = 576;
 export const H = 288;
 export const LINE = 27;
+/** The banner shows the message up to this many lines, the last one cut with an ellipsis. */
+export const BANNER_LINES = 4;
+const BANNER_TEXT_W = 480;
 
 export interface Box {
   id: number;
@@ -111,15 +114,38 @@ export function layout(s: State): Page {
     case 'banner': {
       const b = s.banner;
       if (!b) return page('standby', [{ id: 1, name: 'blank', x: 0, y: 0, w: W, h: H, text: ' ', color: 0, capture: true }], { blank: true });
+      // Shaped like the G2's own notification card (Jordan, 2026-11-29; reference: Even Help Center "Notifications"):
+      // a thin rounded outline near the top, app name left and time right, the sender, then the message wrapped to
+      // BANNER_LINES lines. The card grows with the message; our countdown bar sits along its bottom.
       const who = b.chat.kind === 'group' ? `${b.chat.title}: ${b.message.sender}` : b.chat.title;
-      const body = wrap(lensText(messagePreview(b.message)), 500).slice(0, 2);
+      const all = wrap(lensText(messagePreview(b.message)), BANNER_TEXT_W);
+      const body = all.length > BANNER_LINES ? [...all.slice(0, BANNER_LINES - 1), fit(all.slice(BANNER_LINES - 1).join(' '), BANNER_TEXT_W)] : all;
+      const x = 32;
+      const w = W - 2 * x;
+      const top = 12;
+      const textY = top + 2 + 2 * LINE + 4;
+      const textH = Math.max(1, body.length) * LINE + 8;
+      const barY = textY + textH;
       return page('banner', [
-        { id: 1, name: 'frame', x: 24, y: 118, w: 528, h: 142, text: ' ', color: 0, border: 2, borderColor: 13, radius: 10, capture: true },
-        { id: 2, name: "who", x: 34, y: 124, w: 380, h: 35, text: fit(lensText(`${b.chat.network}  ·  ${who}`), 370), color: 2, pad: 4 },
-        { id: 3, name: "when", x: 414, y: 124, w: 128, h: 35, text: padLeftTo(age(b.message.at, s.now), 118), color: 1, pad: 4 },
-        { id: 4, name: 'text', x: 34, y: 158, w: 508, h: 62, text: body.length > 1 && wrap(lensText(messagePreview(b.message)), 500).length > 2 ? body[0] + '\n' + fit(body[1] ?? '', 480) : body.join('\n'), color: 4, pad: 4 },
+        { id: 1, name: 'frame', x, y: top, w, h: barY + LINE + 4 - top, text: ' ', color: 0, border: 2, borderColor: 13, radius: 8, capture: true },
+        { id: 2, name: 'app', x: x + 10, y: top + 4, w: 330, h: LINE + 4, text: fit(lensText(b.chat.network), 320), color: 2, pad: 2 },
+        { id: 3, name: 'when', x: x + w - 150, y: top + 4, w: 140, h: LINE + 4, text: padLeftTo(age(b.message.at, s.now), 134), color: 2, pad: 2 },
+        { id: 4, name: 'who', x: x + 10, y: top + 4 + LINE, w: w - 20, h: LINE + 4, text: fit(lensText(who), w - 32), color: 3, pad: 2 },
+        { id: 5, name: 'text', x: x + 10, y: textY, w: w - 20, h: textH, text: body.join('\n') || ' ', color: 4, pad: 2 },
         // Countdown to the fade: a dim bar that shrinks once a second (one text upgrade per tick).
-        { id: 5, name: 'countdown', x: 34, y: 222, w: 508, h: 31, text: bannerBar(BANNER_MS - (s.now - b.shownAt), 496), color: 1, pad: 2 },
+        { id: 6, name: 'countdown', x: x + 10, y: barY - 4, w: w - 20, h: LINE + 4, text: bannerBar(BANNER_MS - (s.now - b.shownAt), w - 28), color: 1, pad: 0 },
+      ]);
+    }
+
+    case 'bannerMenu': {
+      // Tapped banner (Jordan, 2026-11-29): who and the message, then React / Reply / Open chat. Double tap closes it.
+      const bm = s.bannerMenu;
+      if (!bm) return page('standby', [{ id: 1, name: 'blank', x: 0, y: 0, w: W, h: H, text: ' ', color: 0, capture: true }], { blank: true });
+      const who = bm.chat.kind === 'group' ? `${bm.chat.title}: ${bm.message.sender}` : bm.chat.title;
+      return page('bannerMenu', [
+        ...header(who.toUpperCase(), age(bm.message.at, s.now)),
+        { id: 3, name: 'quote', x: 0, y: 34, w: W, h: 35, text: fit(lensText(quote(bm.message)), 560), color: 0, pad: 4 },
+        ...buttons(bm.items.map((i) => BANNER_LABELS[i]), bm.cursor, 78),
       ]);
     }
 
@@ -280,6 +306,8 @@ function buttons(labels: string[], cursor: number, y0: number): Box[] {
     };
   });
 }
+
+const BANNER_LABELS: Record<BannerItem, string> = { react: 'React', reply: 'Reply by voice', open: 'Open chat' };
 
 const ACTION_LABELS: Record<ActionId, string> = {
   quick: 'Quick reply', react: 'React', photo: 'View photo', gallery: 'Gallery', voice: 'Play voice note', translate: 'Translate',

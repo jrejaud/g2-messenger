@@ -6,11 +6,13 @@ import { SCROLL_LINES, THREAD_ROWS, threadLineOwners, threadLines, threadWindow 
 
 export type Screen =
   | 'connect' | 'inbox' | 'thread' | 'actions' | 'quick' | 'react' | 'listening' | 'confirm'
-  | 'catchup' | 'digest' | 'standby' | 'banner' | 'photo' | 'gallery';
+  | 'catchup' | 'digest' | 'standby' | 'banner' | 'bannerMenu' | 'photo' | 'gallery';
 
 export type Gesture = 'up' | 'down' | 'tap' | 'double' | 'hold' | 'release';
 export type Conn = 'none' | 'connecting' | 'online' | 'offline';
 export type ActionId = 'quick' | 'react' | 'photo' | 'gallery' | 'voice' | 'translate';
+/** What a tapped banner offers (Jordan, 2026-11-29): react, a voice reply, or open the chat. */
+export type BannerItem = 'react' | 'reply' | 'open';
 
 export const PAGE = 5;
 export const BUSY_GROUP = 8;
@@ -101,6 +103,8 @@ export interface State {
   catchup?: { chatId: string; summary?: string; cursor: number; failed?: boolean };
   digest?: { cursor: number; items: { chatId: string; title: string; line: string }[]; loading: boolean };
   banner?: { chat: Chat; message: Message; seq: number; shownAt: number };
+  /** The React / Reply screen a tap on the banner opens; double tap closes it to Standby. */
+  bannerMenu?: { chat: Chat; message: Message; cursor: number; items: BannerItem[] };
   photo?: { chatId: string; messageId: string; status: 'loading' | 'shown' | 'failed' };
   gallery?: Gallery;
   nextReq: number;
@@ -581,13 +585,16 @@ function gesture(s: State, g: Gesture): R {
     case 'banner': {
       const b = s.banner;
       if (!b) return same({ ...s, screen: 'standby' });
-      if (g === 'tap') return openThread({ ...s, banner: undefined }, b.chat.id, 'standby');
-      // Double tap opens the reaction picker for this message (Jordan, 2026-11-25), not a blind ♥.
-      if (g === "double")
-        return same({ ...s, screen: "react", banner: undefined, react: { cursor: 0, messageId: b.message.id, chatId: b.chat.id, quote: b.message, back: "standby" } });
+      // Jordan, 2026-11-29: tap opens React / Reply, hold records a voice reply, double tap (the G2's undo) dismisses.
+      if (g === 'tap') {
+        const items: BannerItem[] = ['react', ...(s.hasVoice && s.conn === 'online' ? (['reply'] as const) : []), 'open'];
+        return same({ ...s, screen: 'bannerMenu', banner: undefined, bannerMenu: { chat: b.chat, message: b.message, cursor: 0, items } });
+      }
       if (g === 'hold') return startListening({ ...s, banner: undefined }, b.chat.id, 'reply', 'standby');
       return same({ ...s, screen: 'standby', banner: undefined });
     }
+    case 'bannerMenu':
+      return bannerMenuGesture(s, g);
     case 'inbox':
       return inboxGesture(s, g);
     case 'thread':
@@ -611,6 +618,34 @@ function gesture(s: State, g: Gesture): R {
       return same(s);
     case 'gallery':
       return galleryGesture(s, g);
+  }
+}
+
+function bannerMenuGesture(s: State, g: Gesture): R {
+  const bm = s.bannerMenu;
+  if (!bm) return same({ ...s, screen: 'standby' });
+  const closed: State = { ...s, bannerMenu: undefined };
+  switch (g) {
+    case 'up':
+    case 'down':
+      return same({ ...s, bannerMenu: { ...bm, cursor: clamp(bm.cursor + (g === 'up' ? -1 : 1), 0, bm.items.length - 1) } });
+    case 'double':
+      return same({ ...closed, screen: 'standby' });
+    case 'hold':
+      return startListening(closed, bm.chat.id, 'reply', 'standby');
+    case 'tap':
+      switch (bm.items[bm.cursor]) {
+        case 'react':
+          return same({ ...closed, screen: 'react', react: { cursor: 0, messageId: bm.message.id, chatId: bm.chat.id, quote: bm.message, back: 'standby' } });
+        case 'reply':
+          return startListening(closed, bm.chat.id, 'reply', 'standby');
+        case 'open':
+          return openThread(closed, bm.chat.id, 'standby');
+        default:
+          return same(s);
+      }
+    default:
+      return same(s);
   }
 }
 

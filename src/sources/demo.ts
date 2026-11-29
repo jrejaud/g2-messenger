@@ -1,6 +1,13 @@
-// Staged chats with made-up people, for the simulator, the glasses gate and demo recordings.
+// Staged chats with made-up people (and real CC0 photos), for the simulator, the glasses gate and demo recordings.
 // Behaves like a real source: sends append, reactions stick, and `inject` delivers a new message.
 import type { Chat, Message, Source, SourceEvent } from '../core/types';
+import dogUrl from '../dev/photos/dog.jpg';
+import fishUrl from '../dev/photos/fish.jpg';
+import riverUrl from '../dev/photos/river.jpg';
+import skylineUrl from '../dev/photos/skyline.jpg';
+
+/** Real photographs for the staged photos (CC0, see src/dev/photos/SOURCES.md), by message id. */
+const PHOTOS: Record<string, string> = { 'marco-dog': dogUrl, 'marco-fish': fishUrl, 'marco-river': riverUrl, 'marco-skyline': skylineUrl };
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;
@@ -28,19 +35,20 @@ const SEEDS: Seed[] = [
       ['Marco', 'Classic. Dinner tomorrow?', 2 * DAY + 4.5 * HOUR],
       ['me', 'Sure, somewhere near the river?', 2 * DAY + 4.4 * HOUR],
       ['Marco', 'There is a place with grilled fish everyone talks about', 2 * DAY + 4.3 * HOUR],
-      ['Marco', 'This one, right on the river', 2 * DAY + 4.25 * HOUR, { kind: 'photo' }],
+      ['Marco', 'This one, right on the river', 2 * DAY + 4.25 * HOUR, { kind: 'photo', id: 'marco-river' }],
       ['Marco', 'I will book for 7', 2 * DAY + 4.2 * HOUR],
       ['me', 'Perfect', 2 * DAY + 4.1 * HOUR, { reactions: ['👍'] }],
       ['Marco', 'Running 10 min late, order the squid for me', DAY + 3 * HOUR],
       ['me', 'Done. They only had two left', DAY + 2.9 * HOUR],
       ['Marco', 'You are a hero', DAY + 2.8 * HOUR],
-      ['Marco', 'Photo from last night', DAY + 1 * HOUR, { kind: 'photo' }],
-      ['me', 'Ha, I look half asleep in that one', DAY + 0.9 * HOUR],
-      ['Marco', 'You were half asleep', DAY + 0.8 * HOUR, { reactions: ['😂'] }],
+      ['Marco', 'Photo from last night', DAY + 1 * HOUR, { kind: 'photo', id: 'marco-fish' }],
+      ['me', 'Best fish I have had all year', DAY + 0.9 * HOUR],
+      ['Marco', 'Told you', DAY + 0.8 * HOUR, { reactions: ['😂'] }],
       ['Marco', 'Are you coming to the demo tonight?', 3 * HOUR],
       ['me', 'Yes, leaving in 10', 2.9 * HOUR, { reactions: ['❤'] }],
-      ['Marco', '', 30 * MIN, { kind: 'photo' }],
+      ['Marco', '', 30 * MIN, { kind: 'photo', id: 'marco-skyline' }],
       ['Marco', 'bring the glasses, I want to try them', 20 * MIN, { kind: 'voice', duration: 14 }],
+      ['Marco', 'Look who is coming too', 8 * MIN, { kind: 'photo', id: 'marco-dog' }],
       ['Marco', 'The venue is the rooftop on the third floor', 2 * MIN],
     ],
   },
@@ -152,10 +160,15 @@ export class DemoSource implements Source {
     if (e) e.chat = { ...e.chat, unread: 0 };
   }
 
-  /** A drawn stand-in photo (made-up scenes, never a real picture); null outside a browser. */
+  /** The staged photo: a real CC0 photograph when the message has one, else a drawn scene; null outside a browser. */
   async media(chatId: string, messageId: string): Promise<Blob | null> {
     const m = this.store.get(chatId)?.messages.find((x) => x.id === messageId);
     if (!m || m.kind !== 'photo' || typeof document === 'undefined') return null;
+    const url = PHOTOS[messageId];
+    if (url) {
+      const r = await fetch(url).catch(() => null);
+      if (r?.ok) return r.blob();
+    }
     return demoPhoto(Number(messageId.split('-').pop()) || 0);
   }
 

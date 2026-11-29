@@ -1,14 +1,31 @@
 <p align="center"><img src="docs/media/readme/hero.png" alt="Messenger for Even Realities G2" width="100%"></p>
 
-**Messenger is a chat app for the Even Realities G2 glasses.** Your messages show up on the lens, and you read them, reply by voice and react without taking out your phone.
+**Messenger is a chat app for the Even Realities G2 glasses.** Your messages show up on the lens, and you read them, reply by voice, view images and react without taking out your phone.
 
-It works with pretty much every chat app you use:
+It works with pretty much every chat app you use. These all come through [Beeper](https://www.beeper.com), which bridges your chat apps into one place:
 
-<p align="center"><img src="docs/media/readme/networks.png" alt="Through Beeper: WhatsApp, Signal, iMessage, Instagram, Messenger, LINE, SMS, LinkedIn, X, Discord, Google Chat, Bluesky. Or Telegram straight from your phone." width="760"></p>
+<table align="center">
+<tr>
+<td align="center" width="110"><img src="docs/media/logos/whatsapp.png" width="40" alt=""><br><sub>WhatsApp</sub></td>
+<td align="center" width="110"><img src="docs/media/logos/signal.png" width="40" alt=""><br><sub>Signal</sub></td>
+<td align="center" width="110"><img src="docs/media/logos/imessage.png" width="40" alt=""><br><sub>iMessage</sub></td>
+<td align="center" width="110"><img src="docs/media/logos/instagram.png" width="40" alt=""><br><sub>Instagram</sub></td>
+<td align="center" width="110"><img src="docs/media/logos/messenger.png" width="40" alt=""><br><sub>Messenger</sub></td>
+<td align="center" width="110"><img src="docs/media/logos/line.png" width="40" alt=""><br><sub>LINE</sub></td>
+</tr>
+<tr>
+<td align="center" width="110"><img src="docs/media/logos/googlemessages.png" width="40" alt=""><br><sub>SMS</sub></td>
+<td align="center" width="110"><img src="docs/media/logos/linkedin.png" width="40" alt=""><br><sub>LinkedIn</sub></td>
+<td align="center" width="110"><img src="docs/media/logos/x.png" width="40" alt=""><br><sub>X</sub></td>
+<td align="center" width="110"><img src="docs/media/logos/discord.png" width="40" alt=""><br><sub>Discord</sub></td>
+<td align="center" width="110"><img src="docs/media/logos/googlechat.png" width="40" alt=""><br><sub>Google Chat</sub></td>
+<td align="center" width="110"><img src="docs/media/logos/bluesky.png" width="40" alt=""><br><sub>Bluesky</sub></td>
+</tr>
+</table>
 
-Most of them come through [Beeper](https://www.beeper.com), which bridges all your chat apps into one place. If you only use Telegram, you don't need Beeper at all: Messenger talks to Telegram straight from your phone.
+<p align="center"><img src="docs/media/logos/telegram.png" width="40" alt=""><br><b>Telegram</b> works directly, no Beeper needed. Messenger talks to Telegram straight from your phone.</p>
 
-> Every clip below was recorded in the Even Hub simulator with made-up people and drawn photos. Lens captures are 2× size, exactly what the glasses show.
+> Every clip below was recorded in the Even Hub simulator with made-up people, staged chats and free stock photos. Lens captures are 2× size, exactly what the glasses show.
 
 ## Chatting
 
@@ -27,7 +44,7 @@ People you talk to are under **Messages**, big groups are under **Groups**. Swit
 
 ## Only the chats you care about
 
-You pick what reaches the glasses. On the phone, each network can show DMs and groups, DMs only, or nothing (Discord servers get noisy, so hide them). Turn on **Chosen chats only** and the inbox and the pop-ups shrink to the people you picked.
+You pick what reaches the glasses. On the phone, each network can show DMs and groups, DMs only, or nothing. Turn on **Chosen chats only** and the inbox and the pop-ups shrink to the people you picked.
 
 <p align="center"><img src="docs/media/readme/chosen.gif" alt="Glasses menu, Chosen chats only, the inbox shrinks to two chats, back to All chats" width="720"></p>
 
@@ -38,13 +55,13 @@ You pick what reaches the glasses. On the phone, each network can show DMs and g
 
 ## Standby: a pop-up only when it matters
 
-Put the glasses in Standby and the lens stays dark. When a message from someone you care about comes in, a banner slides in with a 30 s timer. Double tap to react, one more tap sends ♥.
+Put the glasses in Standby and the lens stays dark. When a message from someone you care about comes in, a card pops in at the top, just like the glasses' own notifications, with a 30 s timer. Tap it to react or reply. Double tap to dismiss it.
 
-<p align="center"><img src="docs/media/readme/banner-react.gif" alt="Standby banner, double tap, reaction picker, heart sent" width="720"></p>
+<p align="center"><img src="docs/media/readme/banner-react.gif" alt="Notification card at the top, tap, React, heart sent" width="720"></p>
 
-Or hold and just answer it from the banner:
+Or tap and hold to answer it by voice right away:
 
-<p align="center"><img src="docs/media/readme/voice-reply.gif" alt="Hold to dictate a reply from the banner, confirm, sent" width="720"></p>
+<p align="center"><img src="docs/media/readme/voice-reply.gif" alt="Hold on the card to dictate a reply, confirm, sent" width="720"></p>
 
 ## React out loud
 
@@ -64,7 +81,7 @@ Busy groups open on a one-paragraph catch-up, Telegram channels get a one-line s
 
 Every photo in the chat, with who sent it, when, and the caption. Swipe for older ones.
 
-<p align="center"><img src="docs/media/readme/gallery.gif" alt="Gallery: loading, photo with sender and caption, swipe to an older photo" width="720"></p>
+<p align="center"><img src="docs/media/readme/gallery.gif" alt="Gallery: a puppy photo with sender and caption, then swiping back through older photos" width="720"></p>
 
 ## Setting it up on the phone
 
@@ -129,7 +146,7 @@ the phone. Details and the wire protocol: [relay/README.md](relay/README.md).
 - **Photos** are fitted, contrast-boosted for the green panel and cut into 288×144 tiles; the relay accepts up to 25 MB and the lens does the resizing.
 - **The glasses' own menu** (tap, then hold) carries Standby, Messages/Groups, Chosen chats only, Channels, Mark all
   read and Switch chat app; the app only declares the items.
-- **Tested.** A pure state machine (`src/core/state.ts`) with 127 unit tests, and a glasses UI gate that walks every
+- **Tested.** A pure state machine (`src/core/state.ts`) with 138 unit tests, and a glasses UI gate that walks every
   screen in the simulator before a lens change ships.
 
 `npm run dev`, then `/?demo` in the simulator for staged chats, `/?phone` in a desktop browser for the setup page.
