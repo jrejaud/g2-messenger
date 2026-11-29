@@ -11,9 +11,10 @@
   .eyebrow { font-family: 'Geist Mono', monospace; font-size: 15px; letter-spacing: .22em; color: #3cff6a; text-transform: uppercase; }
   h1 { font-size: 112px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; margin: 18px 0 22px; }
   p { font-size: 27px; line-height: 1.35; color: #a9b8ad; }
-  .chips { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 10px; }
-  .chips span { font-family: 'Geist Mono', monospace; font-size: 14px; color: #c9d6cc; border: 1px solid rgba(60,255,106,0.35);
-    border-radius: 999px; padding: 6px 13px; }
+  .logos { margin-top: 34px; display: flex; align-items: center; gap: 12px; width: 760px; }
+  .logos img { width: 48px; height: 48px; display: block; }
+  .logos .more { display: flex; align-items: center; gap: 10px; margin-left: 12px; font-family: 'Geist', sans-serif; font-size: 22px; color: #c9d6cc; white-space: nowrap; }
+  .logos .more img { width: 40px; height: 40px; }
   .lens { position: absolute; width: 600px; height: 312px; padding: 12px; border-radius: 30px; background: #000;
     border: 2px solid rgba(60,255,106,0.28); box-shadow: 0 0 60px rgba(60,255,106,0.18), inset 0 0 40px rgba(60,255,106,0.05); overflow: hidden; }
   .lens img { width: 576px; height: 288px; image-rendering: pixelated; display: block; }
@@ -26,7 +27,7 @@
     <div class="eyebrow">Even Realities G2</div>
     <h1>Messenger</h1>
     <p>Your chats on the lens. Read, react and reply by voice without taking out your phone.</p>
-    <div class="chips"><span>Telegram</span><span>WhatsApp</span><span>Signal</span><span>iMessage</span><span>Instagram</span><span>LINE</span><span>+ every Beeper network</span></div>
+    <div class="logos"><img src="../media/logos/telegram.png" alt="Telegram"><img src="../media/logos/whatsapp.png" alt="WhatsApp"><img src="../media/logos/signal.png" alt="Signal"><img src="../media/logos/imessage.png" alt="iMessage"><img src="../media/logos/instagram.png" alt="Instagram"><img src="../media/logos/line.png" alt="LINE"><span class="more"><img src="../media/logos/beeper.png" alt="Beeper">+ every Beeper network</span></div>
   </div>
   <div class="lens back"><img src="hero-drafts-lens.png" alt=""></div>
   <div class="lens front"><img src="hero-banner-lens.png" alt=""></div>
